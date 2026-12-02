@@ -1,4 +1,5 @@
-﻿import { NextResponse } from "next/server";
+﻿import { proteger } from "../../../lib/acesso";
+import { NextResponse } from "next/server";
 import { gerarRelatorio } from "../../../lib/relatorio";
 
 const headers = { "Cache-Control": "private, no-store" };
@@ -14,8 +15,7 @@ const idValido = (id: unknown): id is string =>
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
 
 export async function GET(request: Request) {
-  if (process.env.NODE_ENV !== "development")
-    return erro("Acesso indisponível nesta fase.", 403);
+  const bloqueio = proteger(request); if (bloqueio) return bloqueio;
 
   const id = new URL(request.url).searchParams.get("id");
 
@@ -42,12 +42,11 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (process.env.NODE_ENV !== "development")
-    return erro("Acesso indisponível nesta fase.", 403);
+  const bloqueio = proteger(request); if (bloqueio) return bloqueio;
 
   const origin = request.headers.get("origin");
 
-  if (origin && origin !== new URL(request.url).origin)
+  if (process.env.NODE_ENV === "development" && origin && origin !== new URL(request.url).origin)
     return erro("Origem não autorizada.", 403);
 
   if (!request.headers.get("content-type")?.startsWith("application/json"))
@@ -138,3 +137,4 @@ export async function POST(request: Request) {
     return erro("Não foi possível enviar o relatório.", 502);
   }
 }
+

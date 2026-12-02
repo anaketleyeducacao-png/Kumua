@@ -1,3 +1,4 @@
+﻿import { proteger } from "../../../lib/acesso";
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { d1, type Statement } from "../../../lib/d1";
@@ -11,7 +12,7 @@ const erro = (mensagem: string, status: number) => NextResponse.json({ sucesso: 
 
 export async function GET(request: Request) {
   // Fase de desenvolvimento local. Antes de publicar, proteger as rotas.
-  if (process.env.NODE_ENV !== "development") return erro("Acesso indisponível nesta fase.", 403);
+  const bloqueio = proteger(request); if (bloqueio) return bloqueio;
   try {
     const id = new URL(request.url).searchParams.get("id");
     if (id !== null) {
@@ -43,7 +44,7 @@ export async function POST(request: Request) { return salvar(request, false); }
 export async function PUT(request: Request) { return salvar(request, true); }
 
 async function salvar(request: Request, editar: boolean) {
-  if (process.env.NODE_ENV !== "development") return erro("Acesso indisponível nesta fase.", 403);
+  const bloqueio = proteger(request); if (bloqueio) return bloqueio;
   let body: unknown;
   try { body = await request.json(); } catch { return erro("JSON inválido.", 400); }
   if (!body || typeof body !== "object" || Array.isArray(body)) return erro("Dados inválidos.", 400);
@@ -123,7 +124,7 @@ async function salvar(request: Request, editar: boolean) {
 }
 
 export async function DELETE(request: Request) {
-  if (process.env.NODE_ENV !== "development") return erro("Acesso indisponível nesta fase.", 403);
+  const bloqueio = proteger(request); if (bloqueio) return bloqueio;
   const id = new URL(request.url).searchParams.get("id");
   if (!idValido(id)) return erro("Identificador inválido.", 400);
   try {
@@ -137,3 +138,4 @@ export async function DELETE(request: Request) {
     return NextResponse.json({ sucesso: true });
   } catch { return erro("Não foi possível excluir a consulta.", 502); }
 }
+
