@@ -117,10 +117,24 @@ A base inicial possui duas interações documentadas:
 
 As fontes são disponibilizadas nos resultados da consulta.
 
-Referências institucionais:
+## Fundamentação científica e polifarmácia em idosos
 
-- FDA: https://www.fda.gov/
-- NCCIH: https://www.nccih.nih.gov/
+O Kumuã investiga interações envolvendo medicamentos utilizados no tratamento de doenças crônicas, alimentos, suplementos, fitoterápicos e plantas medicinais.
+
+A ampliação da base científica considera a vulnerabilidade da população idosa às interações medicamentosas, especialmente em situações de polifarmácia.
+
+As evidências são organizadas em pares de substâncias, acompanhadas de descrições educacionais e referências rastreáveis.
+
+### Referências científicas e institucionais
+
+- SECOLI, S. R. Polifarmácia: interações e reações adversas no uso de medicamentos por idosos. Revista Brasileira de Enfermagem, v. 63, n. 1, 2010. https://doi.org/10.1590/S0034-71672010000100023
+- Manual MSD. Categorias de fármacos de risco em idosos. https://www.msdmanuals.com/pt/profissional/geriatria/terapia-medicamentosa-em-idosos
+- National Library of Medicine. DailyMed. https://dailymed.nlm.nih.gov/
+- Food and Drug Administration (FDA). https://www.fda.gov/
+- National Center for Complementary and Integrative Health (NCCIH). https://www.nccih.nih.gov/
+- openFDA. https://open.fda.gov/.
+  
+A expansão regional para o Piauí e a validação clínica constituem perspectivas futuras do projeto.
 
 ## Consultas SQL e desempenho
 
