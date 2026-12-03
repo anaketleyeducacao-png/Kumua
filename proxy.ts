@@ -2,6 +2,10 @@
 import { proteger } from "./lib/acesso";
 
 export function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname === "/") {
+    return NextResponse.next();
+  }
+
   const bloqueio = proteger(request);
 
   if (bloqueio) return bloqueio;
