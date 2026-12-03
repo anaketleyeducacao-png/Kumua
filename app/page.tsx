@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useState, type FormEvent } from "react";
+import Flashcards from "../components/Flashcards";
 
 const categories = [
   { id: "medicamentos", label: "Medicamentos", example: "Ex.:\nLosartana\nMetformina" },
@@ -228,7 +229,7 @@ export default function Home() {
               <section className={`panel result-panel${saved ? " has-result" : ""}`} aria-label="Resultado da consulta" aria-live="polite">
                 {saved ? <>
                   <h2>📋 Resultado da consulta</h2>
-                  <div className="result-note"><strong>Consulta salva no Cloudflare D1.</strong><p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{saved.resultado}</p><p>ID: {saved.id}</p></div>
+                  <div className="result-note"><strong>Consulta salva no Cloudflare D1.</strong><Flashcards key={saved.id} resultado={saved.resultado} /><p>ID: {saved.id}</p></div>
                   {saved.resposta_ia && <div className="result-note"><strong>✨ Explicação educacional do Qwen</strong><p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{saved.resposta_ia}</p><p className="demo-note">Texto gerado por IA, não validado clinicamente. Confira as fontes do banco e consulte um profissional de saúde.</p></div>}
                   <ul className="substance-list">{saved.substances.map(({nome, label}, index) => <li key={`${index}-${nome}`}><strong>{nome}</strong><span>{label}</span></li>)}</ul>
                   <p className="demo-note">Relatório acadêmico. O envio por e-mail é limitado ao destinatário de teste.</p>
@@ -252,7 +253,7 @@ export default function Home() {
                     <li key={consulta.id} style={{ display: "block" }}>
                       <strong>{consulta.nome_ficticio}</strong>
                       <p className="demo-note">{consulta.criado_em} UTC · {consulta.total_substancias} substâncias</p>
-                      <details><summary>Ver resultado registrado</summary><p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{consulta.resultado}</p>{consulta.resposta_ia && <div className="result-note"><strong>✨ Explicação educacional do Qwen</strong><p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{consulta.resposta_ia}</p><p className="demo-note">Texto gerado por IA, não validado clinicamente.</p></div>}</details>
+                      <details><summary>Ver resultado registrado</summary><Flashcards key={consulta.id} resultado={consulta.resultado} />{consulta.resposta_ia && <div className="result-note"><strong>✨ Explicação educacional do Qwen</strong><p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{consulta.resposta_ia}</p><p className="demo-note">Texto gerado por IA, não validado clinicamente.</p></div>}</details>
                       <div className="export-actions" style={{ maxWidth: 340 }}>
                         <button type="button" className="secondary-button" disabled={historyBusy || historyLoading} onClick={() => void openEdit(consulta.id)}>✏️ Editar consulta</button>
                         <button type="button" className="secondary-button" disabled={historyBusy || historyLoading} onClick={() => void deleteConsulta(consulta.id)}>🗑 Excluir consulta</button>
@@ -272,4 +273,5 @@ export default function Home() {
     </div>
   );
 }
+
 
