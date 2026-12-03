@@ -1,0 +1,17 @@
+KUMUÃ — ROTEIRO DE DEFESA (9 minutos)
+0:00–1:00 | Slides 1–2: “O Kumuã organiza evidências sobre interações entre substâncias. O foco em polifarmácia é uma motivação de pesquisa, não uma validação clínica.”
+1:00–3:30 | Slide 8 e demonstração: abra a landing, acesse o sistema e autentique-se sem projetar a senha. Mostre um perfil fictício e as seis substâncias do caso já registrado: metformina, losartana, varfarina, ibuprofeno, hidroclorotiazida e ginkgo biloba. Abra os cartões; mostre histórico e persistência. Não trate a lista como prescrição. Se a rede falhar, use as capturas.
+3:30–5:00 | Slides 6–7: “O SQL busca evidências antes da IA. O Qwen resume os fatos fornecidos. Sem registros não chamamos o modelo. São 22 registros cadastrados, não cobertura completa.” Mostre uma fonte e explique o aviso de segurança.
+5:00–6:30 | Slides 3–4: explique React → API → D1 → Qwen → resposta; cinco tabelas, cinco FKs, associação N:N e CRUD. Mostre a API e as consultas SQL no repositório, sem abrir .env.local.
+6:30–7:30 | Slide 5: compare EXPLAIN antes/depois. O índice elimina a ordenação temporária na consulta demonstrada; não alegue benchmark.
+7:30–8:30 | Slide 9: mostre PDF e e-mail de teste, GitHub, build e HTTP 200/401. Não exponha credenciais ou dados reais.
+8:30–9:00 | Slide 10: conclusão e limites. Expansão regional e eventual produto comercial dependem de revisão farmacêutica, segurança, direitos de uso e enquadramento regulatório.
+
+PERGUNTAS PROVÁVEIS
+Por que D1? SQLite gerenciado, persistência relacional e acesso por API no servidor.
+Por que cinco tabelas? Separar entidades, normalizar catálogo e representar N:N e pares de evidência.
+O que a IA agrega? Explicação legível de registros existentes, sem substituir a fonte.
+Por que 15 pares? 6×5/2; pares sem registro não são necessariamente seguros.
+Como protege o sistema? Basic Auth de demonstração, origem para escrita, SQL parametrizado e segredos no servidor. Não é auditoria completa.
+Por que o índice? Ordenação por criado_em sem B-tree temporária na consulta testada.
+Pode vender para uso clínico? Ainda não está validado para tal finalidade; exige curadoria, segurança e avaliação regulatória.

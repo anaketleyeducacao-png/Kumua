@@ -1,0 +1,12 @@
+Capturas fornecidas durante o desenvolvimento.
+landing_claro/escuro: entrada local e temas.
+flashcards: resultado de polifarmácia com quatro cartões.
+qwen_relatorio: explicação e aceitação do envio.
+total_evidencias: 22 registros, agregação por categoria.
+polifarmacia: quatro pares de quinze.
+sem_evidencia: não aciona IA.
+join: quatro tabelas; nomes ocultados.
+agregacao: contagem por categoria.
+explain_antes/depois: mudança do plano.
+crud: exclusão e edição observadas.
+segunda_evidencia: recuperação do segundo par.
