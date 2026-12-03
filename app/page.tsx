@@ -201,7 +201,7 @@ export default function Home() {
               <form className="analysis-form" onSubmit={handleSubmit} aria-busy={saving}>
                 {editingId && <div className="result-note" role="status"><strong>Editando uma consulta existente.</strong><p>As alterações serão gravadas no mesmo registro.</p><button type="button" className="secondary-button" disabled={saving} onClick={cancelEdit}>Cancelar edição</button></div>}
                 <section className="panel" aria-labelledby="profile-heading">
-                  <h2 id="profile-heading">👤 Perfil do paciente</h2>
+                  <h2 id="profile-heading">👤 Perfil do Paciente</h2>
                   <p className="demo-note">Projeto acadêmico: utilize somente dados fictícios.</p>
                   <div className="field">
                     <label htmlFor="nome">Nome fictício do paciente</label>
@@ -217,7 +217,7 @@ export default function Home() {
                 </section>
 
                 <section className="panel" aria-labelledby="substances-heading">
-                  <h2 id="substances-heading">💊 Substâncias</h2>
+                  <h2 id="substances-heading">Substâncias</h2>
                   <p className="demo-note">Digite uma substância por linha.</p>
                   <div className="category-grid">{categories.map(({ id, label, example }) => <div className="field" key={id}><label htmlFor={id}>{label}</label><textarea disabled={saving} id={id} rows={3} maxLength={1000} placeholder={example} value={entries[id]} onChange={(e) => { setEntries((prev) => ({ ...prev, [id]: e.target.value })); setSaved(null); setError(""); }} /></div>)}</div>
                   <div className="selection-info"><span className={valid ? "valid" : "counter"} aria-live="polite">{count} de 8 substâncias</span><span>Informe de 2 a 8.</span></div>
